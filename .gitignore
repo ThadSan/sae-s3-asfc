@@ -1,2 +1,4 @@
 documents/
 .DS_Store
+.env
+.idea/gi
