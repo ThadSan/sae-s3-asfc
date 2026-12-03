@@ -1,0 +1,52 @@
+# Tests de l'API connexion (extension VS Code « REST Client » : cliquer sur « Send Request »)
+# A lancer dans l'ordre : REST Client garde le cookie de session d'une requete a l'autre
+# Docker doit tourner : docker compose up -d --build
+
+@url = http://localhost:8080/api
+
+### 1. Personne n'est connecte -> 401
+GET {{url}}/connexion
+
+### 2. Champ manquant -> 400
+POST {{url}}/connexion
+Content-Type: application/json
+
+{
+  "identifiant": "s.bernard"
+}
+
+### 3. Mauvais mot de passe -> 401
+POST {{url}}/connexion
+Content-Type: application/json
+
+{
+  "identifiant": "s.bernard",
+  "mot_de_passe": "faux"
+}
+
+### 4. Identifiant qui n'existe pas -> 401 (meme message qu'un mauvais mot de passe)
+POST {{url}}/connexion
+Content-Type: application/json
+
+{
+  "identifiant": "inconnu",
+  "mot_de_passe": "demo2027"
+}
+
+### 5. Bon compte -> 200 avec le prenom et le nom
+POST {{url}}/connexion
+Content-Type: application/json
+
+{
+  "identifiant": "s.bernard",
+  "mot_de_passe": "demo2027"
+}
+
+### 6. Benevole connecte -> 200 (Sophie Bernard)
+GET {{url}}/connexion
+
+### 7. Deconnexion -> 200
+DELETE {{url}}/connexion
+
+### 8. Apres la deconnexion -> 401
+GET {{url}}/connexion

@@ -18,6 +18,9 @@ $id = $morceaux[1] ?? null;
 
 $routes = [
     'GET activites' => 'activites.php',
+    'POST connexion' => 'connexion.php',
+    'GET connexion' => 'connexion.php',
+    'DELETE connexion' => 'connexion.php',
 ];
 
 $cle = $methode . ' ' . $ressource;

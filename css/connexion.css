@@ -1,0 +1,13 @@
+/* Le css de la page de connexion (le reste du formulaire vient de contact-adherer.css) */
+
+/* formulaire etroit et centre, plus lisible pour 2 champs */
+.formulaire-connexion {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* le bouton prend toute la largeur du formulaire, meme sur ordinateur */
+.formulaire-connexion .btn {
+  width: 100%;
+  justify-self: stretch;
+}
