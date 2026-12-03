@@ -14,6 +14,8 @@ $id = $morceaux[1] ?? null;
 
 $routes = [
     'GET activites' => 'activites.php',
+    'POST inscriptions' => 'inscriptions.php',
+    'PUT inscriptions' => 'inscriptions.php',
 ];
 
 $cle = $methode . ' ' . $ressource;
