@@ -1,0 +1,26 @@
+/* css de la page ateliers : on reutilise .section, .grille, .carte et .formulaire de contact-adherer.css */
+
+#etat-liste { font-weight: 600; margin-bottom: var(--espace-s); }
+#etat-liste.est-erreur { color: var(--erreur); }
+[hidden] { display: none !important; }
+
+/* une carte = un atelier */
+.atelier h3 { margin-bottom: var(--espace-xs); }
+.atelier-infos { color: var(--texte-secondaire); margin-bottom: var(--espace-xs); }
+.atelier-format {
+  display: inline-block;
+  padding: 2px 12px;
+  margin-bottom: var(--espace-s);
+  border-radius: 999px;
+  background: var(--bleu-clair);
+  color: var(--marine);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.atelier .btn { width: 100%; }
+
+/* le formulaire ne prend pas toute la largeur sur ordinateur */
+.formulaire-atelier { max-width: 48rem; }
+
+/* message de confirmation / erreur du serveur : visible seulement quand il y a du texte */
+.message-retour:empty { display: none; }
