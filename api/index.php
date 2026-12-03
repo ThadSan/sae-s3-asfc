@@ -1,4 +1,8 @@
 <?php
+/* cookie de session non lisible en JS (httponly) et pas envoye depuis un autre site (samesite) */
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+
 require __DIR__ . '/db.php';
 require __DIR__ . '/outils.php';
 
