@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos ateliers – ASFC</title>
+  <meta name="description" content="Les ateliers, groupes de parole et conférences de l'ASFC, sur place ou en visio : consultez les dates et inscrivez-vous en ligne.">
+  <link rel="icon" type="image/png" href="../img/logo-asfc.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/navbar-footer.css">
+  <link rel="stylesheet" href="../css/contact-adherer.css">
+  <link rel="stylesheet" href="../css/ateliers.css">
+
+  <script src="../js/ateliers.js" defer></script>
+</head>
+<body>
+
+<!-- Lien d'évitement : visible seulement au clavier (touche Tab) -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<!-- EN-TÊTE  -->
+  <header class="entete">
+
+    <!-- Barre du haut (cachée sur mobile, ses liens sont dans le menu burger) -->
+    <div class="entete-haut">
+      <div class="container">
+        <ul>
+          <li><a href="contact.html">Accueil téléphonique</a></li>
+          <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container entete-principal">
+      <a class="logo" href="../index.html">
+        <img src="../img/logo-asfc.png" alt="ASFC – retour à l'accueil" width="175" height="94">
+      </a>
+
+      <!-- Bouton burger (visible seulement sur mobile) -->
+      <button class="bouton-burger" type="button" aria-label="Menu"
+              aria-expanded="false" aria-controls="menu-principal">
+        <span class="burger-icone" aria-hidden="true"></span>
+        <span class="burger-texte-fermer">Fermer</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a class="menu-lien" href="../index.html">Accueil</a></li>
+          <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+          <li>
+            <button class="menu-deroulant-bouton" type="button"
+                    aria-expanded="false" aria-controls="sous-menu-maladie">
+              Comprendre la maladie
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <ul class="sous-menu" id="sous-menu-maladie">
+              <li><a href="maladie.html">Qu'est-ce que l'EM/SFC ?</a></li>
+              <li><a href="maladie.html#diagnostic">Le diagnostic</a></li>
+              <li><a href="maladie.html#malaise">Le malaise post-effort</a></li>
+              <li><a href="maladie.html#traitement">Traitement et pacing</a></li>
+            </ul>
+          </li>
+          <li><a class="menu-lien" href="ateliers.html" aria-current="page">Nos ateliers</a></li>
+          <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
+          <li><a class="menu-lien" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="menu-actions">
+          <a class="btn btn-contour-clair" href="adherer.html">Adhérer</a>
+          <a class="btn btn-accent" href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a>
+        </div>
+
+        <!-- Liens de la barre du haut, repris en bas du menu mobile -->
+        <ul class="menu-secondaire">
+          <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
+          <li><a href="contact.html">Accueil téléphonique</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="contenu">
+
+  <!-- en-tête de page -->
+  <section class="entete-page">
+    <div class="container">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li aria-current="page">Nos ateliers</li>
+        </ol>
+      </nav>
+      <h1>Nos ateliers</h1>
+      <p class="chapeau">Ateliers, groupes de parole et conférences, sur place ou en visio.</p>
+    </div>
+  </section>
+
+  <!-- liste des activités (remplie par js/ateliers.js avec fetch('/api/activites')) -->
+  <section class="section" aria-labelledby="titre-liste">
+    <div class="container">
+      <h2 id="titre-liste" class="visuellement-cache">Les prochaines activités</h2>
+
+      <!-- filtres : ils trient la liste déjà chargée, sans recharger la page -->
+      <form class="filtres" id="filtres" aria-label="Filtrer les activités">
+        <div class="champ">
+          <label for="filtre-type">Type d'activité</label>
+          <select id="filtre-type">
+            <option value="">Tous les types</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="filtre-thematique">Thématique</label>
+          <select id="filtre-thematique">
+            <option value="">Toutes les thématiques</option>
+          </select>
+        </div>
+        <button type="reset" class="btn btn-secondaire">Réinitialiser</button>
+        <!-- role="status" : le lecteur d'écran annonce le nombre d'activités quand il change -->
+        <p class="compteur" id="etat-liste" role="status">Chargement des ateliers…</p>
+      </form>
+
+      <!-- alerte si l'api ne répond pas -->
+      <div class="alerte alerte-erreur" id="erreur-liste" hidden>
+        <p>Impossible de charger les ateliers pour le moment. Réessayez plus tard ou appelez l'<a href="contact.html">accueil téléphonique</a>.</p>
+        <button type="button" id="bouton-reessayer" class="btn btn-secondaire">Réessayer</button>
+      </div>
+
+      <ul id="liste-ateliers" class="grille-ateliers"></ul>
+
+      <!-- sur mobile on n'affiche que 3 cartes au début -->
+      <button type="button" id="voir-plus" class="lien-voir-plus" hidden></button>
+    </div>
+  </section>
+
+  <!-- formulaire d'inscription -->
+  <section class="section section-douce" aria-labelledby="titre-formulaire">
+    <div class="container colonnes-inscription">
+
+      <div class="intro-inscription">
+        <h2 id="titre-formulaire">S'inscrire à une activité</h2>
+        <p>Indiquez au moins un email ou un numéro de téléphone pour que nous puissions confirmer votre place. Si l'activité est complète, vous serez placé sur la liste d'attente.</p>
+      </div>
+
+      <form id="form-inscription" class="carte-formulaire" novalidate>
+        <p class="aide">Les champs marqués d'une <span aria-hidden="true">*</span><span class="visuellement-cache">astérisque</span> sont obligatoires.</p>
+
+        <!-- message après l'envoi : succès (vert), liste d'attente (bleu) ou erreur (rouge) -->
+        <div id="retour" class="alerte" role="status" hidden><p id="retour-texte"></p></div>
+
+        <div class="champ">
+          <label for="activite">Activité choisie <span aria-hidden="true">*</span></label>
+          <select id="activite" name="id_activite" required aria-describedby="erreur-activite">
+            <option value="">Choisir un atelier</option>
+          </select>
+          <p class="erreur-champ" id="erreur-activite"></p>
+        </div>
+
+        <div class="champs-ligne">
+          <div class="champ">
+            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+            <input type="text" id="nom" name="nom" autocomplete="family-name" maxlength="50" required aria-describedby="erreur-nom">
+            <p class="erreur-champ" id="erreur-nom"></p>
+          </div>
+          <div class="champ">
+            <label for="prenom">Prénom <span aria-hidden="true">*</span></label>
+            <input type="text" id="prenom" name="prenom" autocomplete="given-name" maxlength="50" required aria-describedby="erreur-prenom">
+            <p class="erreur-champ" id="erreur-prenom"></p>
+          </div>
+        </div>
+
+        <div class="champs-ligne">
+          <div class="champ">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="exemple@mail.fr" maxlength="100" aria-describedby="aide-contact erreur-email">
+            <p class="erreur-champ" id="erreur-email"></p>
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="06 00 00 00 00" maxlength="15" aria-describedby="aide-contact erreur-telephone">
+            <p class="erreur-champ" id="erreur-telephone"></p>
+          </div>
+        </div>
+        <p class="aide" id="aide-contact">Renseignez au moins l'un des deux : email ou téléphone.</p>
+
+        <div class="champ champ-case">
+          <input type="checkbox" id="consentement" name="consentement" required aria-describedby="erreur-consentement">
+          <label for="consentement">J'accepte que l'ASFC utilise ces informations pour gérer mon inscription (RGPD). <span aria-hidden="true">*</span></label>
+          <p class="erreur-champ" id="erreur-consentement"></p>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primaire" id="bouton-envoyer">Valider mon inscription</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="pied">
+    <div class="container">
+      <div class="pied-colonnes">
+
+        <div class="pied-asso">
+          <p class="pied-asso-nom">ASFC</p>
+          <p>Association Française du Syndrome de Fatigue Chronique</p>
+          <address>
+            Maison des Associations<br>
+            3 bis rue Guigonis, 06300 Nice
+          </address>
+        </div>
+
+        <nav aria-labelledby="pied-titre-site">
+          <h2 class="pied-titre" id="pied-titre-site">Le site</h2>
+          <ul class="pied-liste">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+            <li><a href="maladie.html">Comprendre la maladie</a></li>
+            <li><a href="ateliers.html" aria-current="page">Nos ateliers</a></li>
+            <li><a href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="pied-titre-rejoindre">
+          <h2 class="pied-titre" id="pied-titre-rejoindre">Nous rejoindre</h2>
+          <ul class="pied-liste">
+            <li><a href="adherer.html">Adhérer</a></li>
+            <li><a href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a></li>
+            <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="pied-titre-aide">
+          <h2 class="pied-titre" id="pied-titre-aide">Besoin d'aide ?</h2>
+          <ul class="pied-liste">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html">Accueil téléphonique</a></li>
+            <li><a href="#">Accueil en régions</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pied-bas">
+        <p>© ASFC – Tous droits réservés</p>
+        <ul class="pied-legal">
+          <li><a href="https://www.asso-sfc.org/asfc-mentions-legales.php">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Accessibilité</a></li>
+          <li><a href="#">Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+<script src="../js/navbar.js" defer></script>
+</body>
+</html>

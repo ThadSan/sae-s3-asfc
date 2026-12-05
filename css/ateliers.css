@@ -1,0 +1,170 @@
+/* css de la page "nos ateliers" (maquette m4)
+   on reutilise .section, .champ, .champs-ligne et .champ-case de contact-adherer.css
+   et les boutons .btn de commun.css */
+
+[hidden] { display: none !important; }
+
+/* ---------- filtres ---------- */
+.filtres {
+  display: grid;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+.filtres .btn { width: 100%; }
+.compteur { font-weight: 600; color: var(--texte-secondaire); }
+
+/* ---------- cartes des activites ---------- */
+.grille-ateliers {
+  list-style: none;
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.atelier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--espace-m) var(--espace-s);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+.atelier h3 { font-size: 1.25rem; line-height: 1.3; }
+.atelier-date { font-weight: 600; }
+.atelier-lieu { color: var(--texte-secondaire); font-size: 0.875rem; }
+.atelier-description { color: var(--texte-secondaire); }
+/* le bouton reste en bas de la carte meme si le texte est court */
+.atelier .btn { width: 100%; margin-top: auto; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* encadre bleu "lien de connexion envoye par email" */
+.info-visio {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--rayon);
+  background: var(--bleu-clair);
+  font-size: 0.875rem;
+}
+.info-visio svg { flex: none; margin-top: 2px; }
+
+/* sur mobile, liste repliee : on ne montre que les 3 premieres cartes */
+@media (max-width: 767px) {
+  .grille-ateliers.est-repliee > li:nth-child(n+4) { display: none; }
+}
+
+/* lien "voir les autres activites" (seulement sur mobile) */
+.lien-voir-plus {
+  margin-top: var(--espace-s);
+  padding: 8px 0;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primaire);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- badges (le texte dit toujours le sens, la couleur n'est qu'un repere) ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.badge-gris   { background: #EEF1F3; color: var(--texte-secondaire); }
+.badge-peche  { background: var(--peche); color: #8A3B12; }      /* sur place */
+.badge-menthe { background: var(--menthe); color: #17643F; }     /* visio */
+.badge-bleu   { background: var(--bleu-clair); color: #1E4E8C; } /* hybride */
+.badge-vert   { background: #E3F4E8; color: #17643F; }           /* places restantes */
+.badge-orange { background: var(--orange); color: var(--marine); } /* complet / liste d'attente */
+
+/* ---------- formulaire ---------- */
+.colonnes-inscription { display: grid; gap: var(--espace-m); }
+.intro-inscription p { color: var(--texte-secondaire); }
+
+.carte-formulaire {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+.carte-formulaire .aide { color: var(--texte-secondaire); font-size: 0.875rem; }
+
+/* champ en erreur : bordure rouge + message avec icone */
+.champ [aria-invalid="true"] { border: 2px solid var(--erreur); }
+.erreur-champ {
+  display: flex;
+  gap: 6px;
+  color: var(--erreur);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.erreur-champ:empty { display: none; }
+.erreur-champ::before {
+  content: "!" / "";
+  flex: none;
+  width: 16px; height: 16px; margin-top: 2px;
+  border-radius: 50%;
+  background: var(--erreur); color: var(--fond);
+  font-size: 11px; line-height: 16px; text-align: center; font-weight: 700;
+}
+
+/* ---------- alertes : succes vert, erreur rouge, info bleue (icone + couleur) ---------- */
+.alerte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-left: 4px solid;
+  border-radius: var(--rayon);
+  font-weight: 600;
+}
+.alerte p { flex: 1 1 16rem; display: flex; gap: 10px; }
+.alerte p::before {
+  flex: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  color: var(--fond);
+  font-size: 12px; line-height: 20px; text-align: center; font-weight: 700;
+}
+.alerte-succes { background: #E3F4E8; border-color: #1B7A47; color: #17643F; }
+.alerte-succes p::before { content: "✓" / ""; background: #1B7A47; }
+.alerte-erreur { background: #FDECEA; border-color: var(--erreur); color: var(--erreur); margin-bottom: var(--espace-m); }
+.alerte-erreur p::before { content: "!" / ""; background: var(--erreur); }
+.alerte-info { background: var(--bleu-clair); border-color: var(--primaire); color: var(--marine); }
+.alerte-info p::before { content: "i" / ""; background: var(--primaire); }
+.alerte a { color: inherit; }
+
+/* ---------- tablette ---------- */
+@media (min-width: 768px) {
+  .filtres {
+    grid-template-columns: repeat(2, minmax(0, 14rem)) auto 1fr;
+    align-items: end;
+  }
+  .filtres .btn { width: auto; }
+  .compteur { justify-self: end; align-self: center; }
+  .grille-ateliers { grid-template-columns: repeat(2, 1fr); }
+  /* sur grand ecran on montre toujours toutes les cartes */
+  .lien-voir-plus { display: none !important; }
+  .carte-formulaire .btn { width: auto; }
+}
+
+/* ---------- ordinateur ---------- */
+@media (min-width: 1024px) {
+  .grille-ateliers { grid-template-columns: repeat(3, 1fr); gap: var(--espace-s); }
+  .colonnes-inscription { grid-template-columns: 1fr 2fr; gap: var(--espace-l); align-items: start; }
+}
+
+/* la case a cocher : le message d'erreur passe sous la case et le texte */
+.champ-case .erreur-champ { grid-column: 1 / -1; }
+/* les champs cote a cote restent alignes en haut meme si l'un a un message d'erreur */
+.carte-formulaire .champs-ligne { align-items: start; }

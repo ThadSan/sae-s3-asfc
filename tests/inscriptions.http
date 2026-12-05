@@ -1,0 +1,185 @@
+### tests de l'api /api/inscriptions
+### a lancer avec l'extension "REST Client" de VS Code (ou le client http de PhpStorm / IntelliJ)
+### avant de tester : docker compose up, puis recharger la base pour retrouver les donnees de depart :
+###   l'atelier 1 (pacing, 3 places) est complet avec 2 personnes en liste d'attente
+
+@base = http://localhost:8080
+
+### ---------- POST : s'inscrire ----------
+
+### 1. atelier avec de la place (conference, id 3) -> 201, statut "inscrit"
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 3,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 2. atelier complet (pacing, id 1) -> 201, statut "liste_attente" avec un rang_attente
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 3. inscription avec seulement un telephone -> 201
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 2,
+  "nom": "Benoit",
+  "prenom": "Karim",
+  "telephone": "06 11 22 33 44"
+}
+
+### 4. deja inscrit (rejouer la requete 1) -> 409
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 3,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 5. activite qui n'existe pas -> 404
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 999,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 6. nom manquant -> 400
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 3,
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 7. ni email ni telephone -> 400
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 3,
+  "nom": "Dupont",
+  "prenom": "Alice"
+}
+
+### 8. email invalide -> 400
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 3,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "pas-un-email"
+}
+
+### 9. id_activite manquant -> 400
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### 10. corps qui n'est pas du json -> 400
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+ceci n'est pas du json
+
+### 11. activite annulee (id 4, reunion regionale) -> 409
+POST {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 4,
+  "nom": "Dupont",
+  "prenom": "Alice",
+  "email": "alice.dupont@exemple.fr"
+}
+
+### ---------- PUT : annuler ----------
+
+### 12. annuler une personne inscrite a l'atelier complet (participant 1, Lucie Martin)
+###     -> 200, "promu": 4 (Hugo Moreau, premier de la liste d'attente) ; Lea Simon passe au rang 1
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1,
+  "id_participant": 1
+}
+
+### 13. annuler en retrouvant la personne par son email (Lea Simon, en liste d'attente) -> 200, "promu": null
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1,
+  "email": "lea.simon@exemple.fr"
+}
+
+### 14. deja annulee (rejouer la requete 12) -> 409
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1,
+  "id_participant": 1
+}
+
+### 15. personne pas inscrite a cet atelier -> 404
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1,
+  "id_participant": 12
+}
+
+### 16. activite qui n'existe pas -> 404
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 999,
+  "id_participant": 1
+}
+
+### 17. id_activite manquant -> 400
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_participant": 1
+}
+
+### 18. ni id_participant, ni email, ni telephone -> 400
+PUT {{base}}/api/inscriptions
+Content-Type: application/json
+
+{
+  "id_activite": 1
+}
