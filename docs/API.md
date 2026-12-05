@@ -3,6 +3,36 @@
 Toutes les routes passent par `api/index.php` (`/api/<ressource>`).
 Les réponses sont en JSON (UTF-8). En cas d'erreur, le corps est toujours `{ "erreur": "message" }`.
 
+## Activités
+
+### GET /api/activites : les activités à venir
+
+Renvoie les activités dont la date n'est pas passée, sauf celles qui sont annulées ou terminées, triées par date.
+Utilisée par la page `pages/ateliers.html` (qui retire les permanences téléphoniques, déjà sur la page contact).
+
+Exemple d'élément renvoyé :
+
+```json
+{
+  "id_activite": 1,
+  "intitule": "Atelier pacing : gérer son énergie au quotidien",
+  "date_activite": "2027-01-14",
+  "heure_debut": "14:00:00",
+  "heure_fin": "15:30:00",
+  "format": "visio",
+  "statut": "prevue",
+  "description": "Atelier en petit groupe pour apprendre à doser ses efforts.",
+  "capacite_max": 3,
+  "type_activite": "Atelier pacing",
+  "thematique": "Pacing et gestion de l'énergie",
+  "lieu": null,
+  "adresse_lieu": null,
+  "places_restantes": 0
+}
+```
+
+`places_restantes` = `capacite_max` moins le nombre d'inscriptions au statut `inscrit` (jamais négatif). `0` veut dire complet : une nouvelle inscription part en liste d'attente.
+
 ## Inscriptions
 
 Ressource : `/api/inscriptions` (fichier `api/inscriptions.php`).
