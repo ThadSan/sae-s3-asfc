@@ -31,7 +31,6 @@
       <div class="container">
         <ul>
           <li><a href="contact.html">Accueil téléphonique</a></li>
-          <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
           <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
         </ul>
       </div>
@@ -39,7 +38,7 @@
 
     <div class="container entete-principal">
       <a class="logo" href="../index.html">
-        <img src="../img/logo-asfc.png" alt="ASFC – retour à l'accueil" width="175" height="94">
+        <img src="../img/logo-asfc.png" alt="ASFC – retour à l'accueil" width="140" height="75">
       </a>
 
       <!-- Bouton burger (visible seulement sur mobile) -->
@@ -56,16 +55,16 @@
           <li>
             <button class="menu-deroulant-bouton" type="button"
                     aria-expanded="false" aria-controls="sous-menu-maladie">
-              Comprendre la maladie
+              Qu'est-ce que l'EM/SFC ?
               <span class="chevron" aria-hidden="true"></span>
             </button>
             <ul class="sous-menu" id="sous-menu-maladie">
-              <li><a href="maladie.html">Qu'est-ce que l'EM/SFC ?</a></li>
               <li><a href="maladie.html#diagnostic">Le diagnostic</a></li>
               <li><a href="maladie.html#malaise">Le malaise post-effort</a></li>
               <li><a href="maladie.html#traitement">Traitement et pacing</a></li>
             </ul>
           </li>
+          <li><a class="menu-lien" href="ateliers.html">Nos ateliers</a></li>
           <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
           <li><a class="menu-lien" href="contact.html">Contact</a></li>
         </ul>
@@ -77,7 +76,6 @@
 
         <!-- Liens de la barre du haut, repris en bas du menu mobile -->
         <ul class="menu-secondaire">
-          <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
           <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
           <li><a href="contact.html">Accueil téléphonique</a></li>
         </ul>
@@ -97,31 +95,49 @@
         </ol>
       </nav>
       <h1>Espace bénévoles</h1>
-      <p class="chapeau">Connectez-vous avec l'identifiant fourni par l'association pour accéder à votre espace.</p>
+      <p class="chapeau">Réservé aux bénévoles et responsables de l'ASFC.</p>
     </div>
   </section>
 
-  <!-- formulaire de connexion -->
+  <!-- formulaire de connexion + encart "pas encore benevole" -->
   <section class="section" aria-labelledby="titre-connexion">
-    <div class="container">
-      <form id="form-connexion" class="formulaire formulaire-connexion" novalidate>
+    <div class="container connexion-grille">
+
+      <form id="form-connexion" class="formulaire carte-connexion" novalidate>
         <h2 id="titre-connexion">Se connecter</h2>
+
+        <!-- role="alert" : le message d'erreur est lu tout de suite par les lecteurs d'ecran -->
+        <p class="alerte-erreur" id="erreur-connexion" role="alert"></p>
 
         <div class="champ">
           <label for="identifiant">Identifiant</label>
-          <input type="text" id="identifiant" name="identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="erreur-connexion">
+          <input type="text" id="identifiant" name="identifiant" placeholder="ex. : prenom.nom" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="erreur-connexion">
         </div>
 
         <div class="champ">
           <label for="mot_de_passe">Mot de passe</label>
-          <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required aria-describedby="erreur-connexion">
+          <div class="champ-mot-de-passe">
+            <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required aria-describedby="erreur-connexion">
+            <!-- bouton pour voir le mot de passe en clair (le texte change en "Masquer") -->
+            <button type="button" class="bouton-afficher" aria-controls="mot_de_passe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="bouton-afficher-texte">Afficher</span><span class="visuellement-cache"> le mot de passe</span>
+            </button>
+          </div>
         </div>
-
-        <!-- role="alert" : le message d'erreur est lu tout de suite par les lecteurs d'ecran -->
-        <p class="erreur" id="erreur-connexion" role="alert"></p>
 
         <button type="submit" class="btn btn-primaire">Se connecter</button>
       </form>
+
+      <aside class="encart-benevole" aria-labelledby="titre-pas-encore">
+        <h2 id="titre-pas-encore">Pas encore bénévole ?</h2>
+        <p>Vous souhaitez aider l'association ? Adhérez à l'ASFC, ou contactez-nous pour proposer votre aide.</p>
+        <div class="encart-actions">
+          <a class="btn btn-accent" href="adherer.html">Adhérer</a>
+          <a class="btn btn-secondaire" href="contact.html">Nous contacter</a>
+        </div>
+      </aside>
+
     </div>
   </section>
 
@@ -146,8 +162,8 @@
           <ul class="pied-liste">
             <li><a href="../index.html">Accueil</a></li>
             <li><a href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
-            <li><a href="maladie.html">Comprendre la maladie</a></li>
-            <li><a href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
+            <li><a href="maladie.html">Qu'est-ce que l'EM/SFC ?</a></li>
+            <li><a href="ateliers.html">Nos ateliers</a></li>
           </ul>
         </nav>
 
@@ -156,7 +172,7 @@
           <ul class="pied-liste">
             <li><a href="adherer.html">Adhérer</a></li>
             <li><a href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a></li>
-            <li><a href="https://www.asso-sfc.org/asfc-adherents-cpt.php">Espace adhérents</a></li>
+            <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
           </ul>
         </nav>
 

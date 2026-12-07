@@ -1,13 +1,115 @@
-/* Le css de la page de connexion (le reste du formulaire vient de contact-adherer.css) */
-
-/* formulaire etroit et centre, plus lisible pour 2 champs */
-.formulaire-connexion {
-  max-width: 28rem;
-  margin-inline: auto;
+/* 1 colonne sur mobile, 2 colonnes (formulaire + encart) sur ordinateur */
+.connexion-grille {
+  display: grid;
+  gap: var(--espace-m);
 }
 
-/* le bouton prend toute la largeur du formulaire, meme sur ordinateur */
-.formulaire-connexion .btn {
+/* Carte "Se connecter" */
+.carte-connexion {
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.carte-connexion h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* le bouton prend toute la largeur de la carte, meme sur ordinateur */
+.carte-connexion .btn {
   width: 100%;
   justify-self: stretch;
+}
+
+/* Message d'erreur en haut du formulaire, cache tant qu'il est vide */
+.alerte-erreur {
+  padding: 12px 16px;
+  background: #FDECEA;
+  border-radius: var(--rayon);
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.alerte-erreur:empty {
+  display: none;
+}
+
+/* Champ mot de passe avec le bouton "Afficher" a l'interieur, a droite */
+.champ-mot-de-passe {
+  position: relative;
+}
+
+.champ-mot-de-passe input {
+  padding-right: 120px;   /* le texte ne passe pas sous le bouton */
+}
+
+.bouton-afficher {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  background: var(--fond-doux);
+  border: none;
+  border-radius: 6px;
+  color: var(--primaire);
+  font-family: var(--police);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-afficher:hover {
+  background: var(--menthe);
+}
+
+/* Encart "Pas encore benevole ?" */
+.encart-benevole {
+  padding: var(--espace-m);
+  background: var(--peche);
+  border-radius: 12px;
+}
+
+.encart-benevole h2 {
+  margin: 0 0 var(--espace-xs);
+  font-size: 20px;
+}
+
+.encart-benevole p {
+  margin-bottom: var(--espace-s);
+  color: var(--texte-secondaire);
+}
+
+/* sur mobile les deux boutons sont l'un sous l'autre, en pleine largeur */
+.encart-actions {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+/* responsive ordinateur */
+@media (min-width: 768px) {
+  .connexion-grille {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 19rem);
+    justify-content: center;
+    align-items: start;
+    gap: var(--espace-l);
+  }
+
+  .encart-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .encart-actions .btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 15px;
+  }
 }

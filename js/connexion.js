@@ -7,9 +7,20 @@ const formulaire = document.getElementById('form-connexion');
 const champIdentifiant = document.getElementById('identifiant');
 const champMotDePasse = document.getElementById('mot_de_passe');
 const zoneErreur = document.getElementById('erreur-connexion');
-const bouton = formulaire.querySelector('button[type="submit"]');
+const boutonEnvoyer = formulaire.querySelector('button[type="submit"]');
+const boutonAfficher = formulaire.querySelector('.bouton-afficher');
+const texteAfficher = boutonAfficher.querySelector('.bouton-afficher-texte');
 
-// affiche le message, marque les champs en erreur et met le focus sur le bon champ
+/* bouton "Afficher" / "Masquer" du mot de passe */
+boutonAfficher.addEventListener('click', function () {
+  const estCache = champMotDePasse.type === 'password';
+  champMotDePasse.type = estCache ? 'text' : 'password';
+  texteAfficher.textContent = estCache ? 'Masquer' : 'Afficher';
+  champMotDePasse.focus();
+});
+
+/* messages d'erreur */
+// affiche le message en haut du formulaire, met les champs en rouge et le focus sur le bon champ
 function afficherErreur(message, champ) {
   zoneErreur.textContent = message;
   champIdentifiant.setAttribute('aria-invalid', 'true');
@@ -23,6 +34,7 @@ function effacerErreur() {
   champMotDePasse.removeAttribute('aria-invalid');
 }
 
+/* envoi du formulaire */
 formulaire.addEventListener('submit', async function (evenement) {
   evenement.preventDefault();
   effacerErreur();
@@ -36,7 +48,7 @@ formulaire.addEventListener('submit', async function (evenement) {
     return;
   }
 
-  bouton.disabled = true;   // evite d'envoyer deux fois si on clique plusieurs fois
+  boutonEnvoyer.disabled = true;   // evite d'envoyer deux fois si on clique plusieurs fois
 
   try {
     const reponse = await fetch('../api/connexion', {
@@ -52,7 +64,7 @@ formulaire.addEventListener('submit', async function (evenement) {
 
     if (reponse.status === 401) {
       champMotDePasse.value = '';
-      afficherErreur('Identifiant ou mot de passe incorrect.', champMotDePasse);
+      afficherErreur('Identifiant ou mot de passe incorrect. Vérifiez votre saisie, puis réessayez.', champMotDePasse);
     } else if (reponse.status === 400) {
       afficherErreur('Renseignez votre identifiant et votre mot de passe.', champIdentifiant);
     } else {
@@ -62,6 +74,6 @@ formulaire.addEventListener('submit', async function (evenement) {
     // le serveur ne repond pas (docker eteint, pas de reseau...)
     afficherErreur('Impossible de joindre le serveur. Réessayez dans quelques instants.', champIdentifiant);
   } finally {
-    bouton.disabled = false;
+    boutonEnvoyer.disabled = false;
   }
 });
