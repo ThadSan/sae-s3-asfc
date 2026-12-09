@@ -22,3 +22,7 @@
         }
         return $json;
     }
+
+    if (!function_exists('exiger_connexion')) {
+        function exiger_connexion() {}
+    }
