@@ -3,8 +3,8 @@ const menu = document.getElementById("menu-principal");
 const boutonDeroulant = document.querySelector(".menu-deroulant-bouton");
 const sousMenu = document.getElementById("sous-menu-maladie");
 
-// même valeur que le @media (min-width: 1200px) du css de l'en-tête
-const ecranOrdinateur = window.matchMedia("(min-width: 1200px)");
+// même valeur que le @media (min-width: 1280px) du css de l'en-tête
+const ecranOrdinateur = window.matchMedia("(min-width: 1280px)");
 
 /* menu burger */
 function ouvrirMenu() {
@@ -72,3 +72,54 @@ document.addEventListener("keydown", function (evenement) {
     fermerMenu(true);
   }
 });
+
+/* benevole connecte : "Bonjour Prenom" + "Se deconnecter" a la place de "Espace benevoles" */
+
+// on trouve la racine du site grace au lien du logo ("index.html" ou "../index.html")
+const lienLogo = document.querySelector('.logo');
+const racine = lienLogo ? lienLogo.getAttribute('href').replace('index.html', '') : '';
+const adresseConnexion = racine + 'api/connexion';
+
+async function afficherBenevoleConnecte() {
+  let reponse;
+  try {
+    reponse = await fetch(adresseConnexion);
+  } catch (e) {
+    return;   // pas de serveur PHP (ex : GitHub Pages) : on laisse la navbar telle quelle
+  }
+  if (!reponse.ok) {
+    return;   // 401 : personne n'est connecte
+  }
+
+  const benevole = await reponse.json();
+
+  // le lien est dans la barre du haut (ordinateur) et dans le menu mobile
+  const liens = document.querySelectorAll('.entete-haut a[href$="connexion.html"], .menu-secondaire a[href$="connexion.html"]');
+  liens.forEach(function (lien) {
+    const bonjour = document.createElement('li');
+    bonjour.className = 'bonjour';
+    bonjour.textContent = 'Bonjour ' + benevole.prenom;   // textContent : le prenom n'est jamais lu comme du HTML
+
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'bouton-deconnexion';
+    bouton.textContent = 'Se déconnecter';
+    bouton.addEventListener('click', seDeconnecter);
+
+    const elementBouton = document.createElement('li');
+    elementBouton.appendChild(bouton);
+
+    lien.parentElement.replaceWith(bonjour, elementBouton);
+  });
+}
+
+async function seDeconnecter() {
+  try {
+    await fetch(adresseConnexion, { method: 'DELETE' });
+  } catch (e) {
+    // le serveur ne repond pas : on revient quand meme a l'accueil
+  }
+  window.location.href = racine + 'index.html';   // retour a l'accueil une fois deconnecte
+}
+
+afficherBenevoleConnecte();

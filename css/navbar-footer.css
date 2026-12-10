@@ -48,6 +48,30 @@
   text-decoration: underline;
 }
 
+/* Benevole connecte : "Bonjour Prenom" + bouton "Se deconnecter" (ajoutes par navbar.js) */
+.entete-haut ul {
+  align-items: center;
+}
+
+.entete-haut .bonjour {
+  color: var(--sur-sombre);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bouton-deconnexion {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--sur-sombre);
+  font-family: var(--police);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* Barre principale */
 .entete-principal {
   display: flex;
@@ -56,6 +80,10 @@
   gap: var(--espace-m);
   min-height: 72px;
   padding-block: var(--espace-xs);
+}
+
+.logo {
+  flex-shrink: 0;   /* le logo garde sa taille meme quand le menu est long */
 }
 
 .logo img {
@@ -161,6 +189,7 @@
   color: var(--texte);
   font-family: var(--police);
   font-size: 16px;
+  font-weight: 600;   /* meme graisse pour les liens et le bouton du menu deroulant */
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -251,10 +280,29 @@
   text-decoration: underline;
 }
 
-/* responsive ordinateur (à partir de 1200px) */
-@media (min-width: 1200px) {
+/* Dans le menu mobile (fond blanc) */
+.menu-secondaire .bonjour {
+  padding: 6px 0;
+  color: var(--texte);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.menu-secondaire .bouton-deconnexion {
+  padding: 6px 0;
+  color: var(--primaire);
+  font-size: 14px;
+}
+
+/* responsive ordinateur (à partir de 1280px) */
+@media (min-width: 1280px) {
+  /* ecarts un peu plus serres pour que logo + menu + boutons tiennent sur une ligne */
+  .entete-principal {
+    gap: var(--espace-s);
+  }
+
   .logo img {
-    width: 175px;   /* plus grand sur ordinateur pour être à l'échelle de la navbar */
+    width: 140px;   /* plus grand que sur mobile, mais assez compact pour que tout le menu tienne */
   }
 
   .entete-haut {
@@ -273,7 +321,7 @@
     align-items: center;
     flex: 1;
     justify-content: space-between;
-    gap: var(--espace-m);
+    gap: var(--espace-s);
     position: static;
     max-height: none;
     overflow: visible;
@@ -286,7 +334,7 @@
   .menu-liste {
     display: flex;
     align-items: center;
-    gap: var(--espace-xs);
+    gap: 0;
     margin-inline: auto;
   }
 
@@ -299,7 +347,7 @@
   .menu-deroulant-bouton {
     width: auto;
     min-height: 44px;
-    padding: 8px 10px;
+    padding: 8px;
     gap: var(--espace-xs);
     color: var(--sur-sombre);
     font-size: 15px;
