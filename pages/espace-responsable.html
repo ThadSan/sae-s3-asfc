@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace responsable – ASFC</title>
+    <meta name="description" content="Espace responsable de l'ASFC : tableau de bord, activités, inscriptions et bénévoles.">
+    <link rel="icon" type="image/png" href="../img/logo-asfc.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/navbar-footer.css">
+    <link rel="stylesheet" href="../css/espace-responsable.css">
+
+    <script src="../js/navbar.js" defer></script>
+    <script src="../js/espace-responsable.js" defer></script>
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+    <div class="entete-haut">
+        <div class="container">
+            <ul>
+                <li><a href="contact.html">Accueil téléphonique</a></li>
+                <li><a href="connexion.html">Espace bénévoles</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container entete-principal">
+        <a class="logo" href="../index.html">
+            <img src="../img/logo-asfc.png" alt="ASFC – retour à l'accueil" width="140" height="75">
+        </a>
+
+        <button class="bouton-burger" type="button" aria-label="Menu"
+                aria-expanded="false" aria-controls="menu-principal">
+            <span class="burger-icone" aria-hidden="true"></span>
+            <span class="burger-texte-fermer">Fermer</span>
+        </button>
+
+        <nav class="menu" id="menu-principal" aria-label="Navigation principale">
+            <ul class="menu-liste">
+                <li><a class="menu-lien" href="../index.html">Accueil</a></li>
+                <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+                <li>
+                    <button class="menu-deroulant-bouton" type="button"
+                            aria-expanded="false" aria-controls="sous-menu-maladie">
+                        Qu'est-ce que l'EM/SFC ?
+                        <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                    <ul class="sous-menu" id="sous-menu-maladie">
+                        <li><a href="maladie.html#diagnostic">Le diagnostic</a></li>
+                        <li><a href="maladie.html#malaise">Le malaise post-effort</a></li>
+                        <li><a href="maladie.html#traitement">Traitement et pacing</a></li>
+                    </ul>
+                </li>
+                <li><a class="menu-lien" href="ateliers.html">Nos ateliers</a></li>
+                <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
+                <li><a class="menu-lien" href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="menu-actions">
+                <a class="btn btn-contour-clair" href="adherer.html">Adhérer</a>
+                <a class="btn btn-accent" href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a>
+            </div>
+
+            <ul class="menu-secondaire">
+                <li><a href="connexion.html">Espace bénévoles</a></li>
+                <li><a href="contact.html">Accueil téléphonique</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenu">
+
+    <!-- En-tete vert menthe -->
+    <section class="entete-page">
+        <div class="container entete-responsable">
+            <div>
+                <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                    <ol>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="#" id="fil-espace">Espace bénévoles</a></li>
+                        <li aria-current="page" id="fil-courant">Tableau de bord</li>
+                    </ol>
+                </nav>
+                <h1 id="titre-page">Bonjour</h1>
+                <p class="chapeau" id="sous-titre-page">Espace responsable – gérez les activités, les inscriptions et les bénévoles.</p>
+            </div>
+            <button type="button" id="btn-deconnexion-page" class="btn btn-secondaire">Se déconnecter</button>
+        </div>
+    </section>
+
+    <!-- Barre d'onglets -->
+    <nav class="barre-onglets-zone" aria-label="Navigation de l'espace responsable">
+        <div class="container">
+            <ul class="barre-onglets" role="tablist">
+                <li>
+                    <button type="button" class="onglet actif" role="tab" aria-selected="true" aria-controls="vue-tableau" id="tab-tableau">
+                        Tableau de bord
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="onglet" role="tab" aria-selected="false" aria-controls="vue-activites" id="tab-activites">
+                        Activités
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="onglet" role="tab" aria-selected="false" aria-controls="vue-benevoles" id="tab-benevoles">
+                        Bénévoles
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- VUE 0 : Tableau de bord -->
+    <section id="vue-tableau" class="section-espace" role="tabpanel" aria-labelledby="tab-tableau">
+        <div class="container">
+            <div class="entete-section">
+                <h2>Tableau de bord</h2>
+                <button type="button" class="btn btn-primaire btn-pleine-largeur-mobile" id="btn-tdb-creer">+ Créer une activité</button>
+            </div>
+
+            <div class="grille-stats">
+                <article class="carte-blanche">
+                    <p class="meta-texte">Activités à venir</p>
+                    <p class="stat-nombre" id="stat-activites">0</p>
+                    <button type="button" class="bouton-lien" id="lien-tdb-activites">Gérer les activités →</button>
+                </article>
+                <article class="carte-blanche">
+                    <p class="meta-texte">Bénévoles actifs</p>
+                    <p class="stat-nombre" id="stat-benevoles">0</p>
+                    <button type="button" class="bouton-lien" id="lien-tdb-benevoles">Voir les bénévoles →</button>
+                </article>
+                <article class="carte-blanche">
+                    <p class="meta-texte">Disponibilités déclarées</p>
+                    <p class="stat-nombre" id="stat-dispos">0</p>
+                    <span class="meta-texte">Réponses positives à venir</span>
+                </article>
+            </div>
+
+            <div class="grille-deux-cartes">
+                <div class="carte-blanche">
+                    <h3>Prochaines échéances</h3>
+                    <p class="meta-texte">Les 3 prochaines activités planifiées.</p>
+                    <div id="tdb-apercu-activites" class="liste-apercu"></div>
+                </div>
+
+                <div class="carte-blanche">
+                    <h3>Bénévoles disponibles</h3>
+                    <p class="meta-texte">Bénévoles ayant confirmé une disponibilité.</p>
+                    <ul id="tdb-apercu-benevoles" class="liste-inscrits"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VUE 1 : Activites -->
+    <section id="vue-activites" class="section-espace" role="tabpanel" aria-labelledby="tab-activites" hidden>
+        <div class="container">
+
+            <div class="entete-section">
+                <h2>Prochaines activités</h2>
+                <button type="button" id="btn-ouvrir-creation" class="btn btn-primaire btn-pleine-largeur-mobile">+ Créer une activité</button>
+            </div>
+
+            <p id="retour-activites" class="message-retour" role="status"></p>
+
+            <!-- Tableau desktop -->
+            <div class="tableau-conteneur">
+                <table class="tableau-gestion">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Intitulé</th>
+                        <th>Statut</th>
+                        <th>Inscrits / capacité</th>
+                        <th>Bénévoles</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tbody-activites"></tbody>
+                </table>
+            </div>
+
+            <!-- Cartes mobile -->
+            <div id="cartes-activites-mobile" class="liste-mobile"></div>
+
+            <!-- Deux cartes en bas : Affecter un benevole + Inscrits -->
+            <div class="grille-deux-cartes">
+
+                <form id="form-affectation" class="carte-blanche formulaire-carte">
+                    <h2>Affecter un bénévole</h2>
+
+                    <div class="champ">
+                        <label for="aff-activite">Activité</label>
+                        <select id="aff-activite" required></select>
+                    </div>
+
+                    <div class="champ">
+                        <label for="aff-benevole">Bénévole</label>
+                        <select id="aff-benevole" required></select>
+                    </div>
+
+                    <p class="ligne-dispo">
+                        Disponible pour cette activité :
+                        <span id="badge-dispo-activite" class="badge badge-neutre">—</span>
+                    </p>
+
+                    <fieldset class="groupe-radio">
+                        <legend>Rôle</legend>
+                        <label class="option-radio">
+                            <input type="radio" name="aff-role" value="accueil"> Accueil
+                        </label>
+                        <label class="option-radio">
+                            <input type="radio" name="aff-role" value="animation" checked> Animation
+                        </label>
+                    </fieldset>
+
+                    <div class="champ">
+                        <label for="aff-tache">Tâche (facultatif)</label>
+                        <input type="text" id="aff-tache" maxlength="100" placeholder="Accueillir les participants, feuille d'émargement">
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primaire btn-pleine-largeur-mobile">Affecter le bénévole</button>
+                    </div>
+                    <p id="retour-affectation" class="message-retour" role="status"></p>
+                </form>
+
+                <div class="carte-blanche" id="carte-inscrits">
+                    <h2 id="titre-inscrits">Inscrits</h2>
+                    <p class="meta-texte" id="resume-inscrits">Sélectionnez « Voir les inscrits » sur une activité.</p>
+                    <ul id="liste-inscrits" class="liste-inscrits"></ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VUE 2 : Formulaire Creer / Modifier une activite -->
+    <section id="vue-formulaire-activite" class="section-espace" hidden>
+        <div class="container">
+            <form id="form-activite" class="carte-blanche formulaire-centre">
+                <input type="hidden" id="act-id" value="">
+
+                <div class="champ">
+                    <label for="act-intitule">Intitulé *</label>
+                    <input type="text" id="act-intitule" required maxlength="100" placeholder="Atelier pacing : gérer son énergie au quotidien">
+                </div>
+
+                <div class="champ" id="groupe-statut" hidden>
+                    <label for="act-statut">Statut *</label>
+                    <div class="ligne-statut">
+                        <select id="act-statut">
+                            <option value="prevue">Prévue</option>
+                            <option value="modifiee">Modifiée</option>
+                            <option value="annulee">Annulée</option>
+                            <option value="terminee">Terminée</option>
+                        </select>
+                        <p class="aide-champ">Prévue · Modifiée · Annulée · Terminée. Si la date, l'heure ou le lieu changent, le statut passe à « Modifiée » et les inscrits sont prévenus par email.</p>
+                    </div>
+                </div>
+
+                <div class="champs-ligne">
+                    <div class="champ">
+                        <label for="act-type">Type *</label>
+                        <select id="act-type" required>
+                            <option value="1">Atelier pacing</option>
+                            <option value="2">Groupe de parole</option>
+                            <option value="3">Permanence téléphonique</option>
+                            <option value="4">Conférence médicale</option>
+                            <option value="5">Réunion régionale</option>
+                            <option value="6">Sensibilisation</option>
+                        </select>
+                    </div>
+                    <div class="champ">
+                        <label for="act-thematique">Thématique</label>
+                        <select id="act-thematique">
+                            <option value="">Aucune</option>
+                            <option value="1">Pacing et gestion de l'énergie</option>
+                            <option value="2">Démarches administratives</option>
+                            <option value="3">Sommeil</option>
+                            <option value="4">Douleur chronique</option>
+                            <option value="5">Vie quotidienne</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="champs-trois">
+                    <div class="champ">
+                        <label for="act-date">Date *</label>
+                        <input type="date" id="act-date" required>
+                    </div>
+                    <div class="champ">
+                        <label for="act-debut">Heure de début *</label>
+                        <input type="time" id="act-debut" value="14:00" required>
+                    </div>
+                    <div class="champ">
+                        <label for="act-fin">Heure de fin *</label>
+                        <input type="time" id="act-fin" value="16:00" required>
+                    </div>
+                </div>
+
+                <fieldset class="groupe-radio">
+                    <legend>Format *</legend>
+                    <label class="option-radio">
+                        <input type="radio" name="act-format" value="sur_place"> Sur place
+                    </label>
+                    <label class="option-radio">
+                        <input type="radio" name="act-format" value="visio" checked> Visio
+                    </label>
+                    <label class="option-radio">
+                        <input type="radio" name="act-format" value="hybride"> Hybride
+                    </label>
+                </fieldset>
+
+                <div class="champ" id="groupe-lieu" hidden>
+                    <label for="act-lieu">Lieu *</label>
+                    <select id="act-lieu">
+                        <option value="">Choisir une salle</option>
+                        <option value="1">Maison des Associations – Salle 2 (Nice)</option>
+                        <option value="2">Salle municipale Paris 11e (Paris)</option>
+                        <option value="3">Espace associatif Lyon 3e (Lyon)</option>
+                    </select>
+                    <p class="aide-champ">Le lieu est choisi dans la liste des salles (table lieu). Le champ est masqué quand le format « Visio » est choisi.</p>
+                </div>
+
+                <div class="champ" id="groupe-visio">
+                    <label for="act-visio">Lien de la visio</label>
+                    <input type="url" id="act-visio" placeholder="https://visio.exemple.fr/atelier-pacing">
+                </div>
+
+                <div class="champs-ligne">
+                    <div class="champ">
+                        <label for="act-capacite">Capacité *</label>
+                        <input type="number" id="act-capacite" min="1" value="12" required>
+                    </div>
+                    <div class="champ">
+                        <label for="act-benevoles-requis">Bénévoles requis *</label>
+                        <input type="number" id="act-benevoles-requis" min="1" value="2">
+                    </div>
+                </div>
+
+                <div class="champ">
+                    <label for="act-referent">Référent *</label>
+                    <select id="act-referent" required></select>
+                </div>
+
+                <div class="champ">
+                    <label for="act-materiel">Matériel nécessaire (facultatif)</label>
+                    <input type="text" id="act-materiel" maxlength="255" placeholder="Tapis de sol, vidéoprojecteur">
+                </div>
+
+                <div class="champ">
+                    <label for="act-description">Description</label>
+                    <textarea id="act-description" rows="4" maxlength="500"></textarea>
+                </div>
+
+                <div class="actions-formulaire">
+                    <button type="submit" class="btn btn-primaire" id="btn-submit-activite">Enregistrer l'activité</button>
+                    <button type="button" class="btn btn-secondaire" id="btn-fermer-formulaire">Annuler</button>
+                </div>
+
+                <p id="retour-form-activite" class="message-retour" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- VUE 3 : Benevoles -->
+    <section id="vue-benevoles" class="section-espace" role="tabpanel" aria-labelledby="tab-benevoles" hidden>
+        <div class="container">
+            <h2>Bénévoles</h2>
+            <p class="meta-texte" id="compteur-benevoles">Chargement...</p>
+
+            <div class="barre-filtres">
+                <div class="champ">
+                    <label for="filtre-recherche">Rechercher un bénévole</label>
+                    <input type="search" id="filtre-recherche" placeholder="Nom ou prénom">
+                </div>
+                <div class="champ">
+                    <label for="filtre-role">Rôle</label>
+                    <select id="filtre-role">
+                        <option value="tous">Tous les rôles</option>
+                        <option value="responsable">Responsable</option>
+                        <option value="referent">Référent</option>
+                        <option value="benevole">Bénévole</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tableau-conteneur">
+                <table class="tableau-gestion">
+                    <thead>
+                    <tr>
+                        <th>Bénévole</th>
+                        <th>Contact</th>
+                        <th>Rôles</th>
+                        <th>Affectations à venir</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tbody-benevoles"></tbody>
+                </table>
+            </div>
+
+            <div id="cartes-benevoles-mobile" class="liste-mobile"></div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Modale de confirmation d'annulation -->
+<dialog id="modale-annulation" class="modale">
+    <div class="modale-contenu">
+        <h2>&#9888; Annuler cette activité ?</h2>
+        <p id="texte-modale-annulation"></p>
+        <div class="modale-actions">
+            <button type="button" class="btn btn-secondaire" id="btn-annuler-modale">Retour</button>
+            <button type="button" class="btn btn-danger" id="btn-confirmer-annulation">Confirmer l'annulation</button>
+        </div>
+    </div>
+</dialog>
+
+<footer class="pied">
+    <div class="container">
+        <div class="pied-colonnes">
+            <div class="pied-asso">
+                <p class="pied-asso-nom">ASFC</p>
+                <p>Association Française du Syndrome de Fatigue Chronique</p>
+                <address>
+                    Maison des Associations<br>
+                    3 bis rue Guigonis, 06300 Nice
+                </address>
+            </div>
+
+            <nav aria-labelledby="pied-titre-site">
+                <h2 class="pied-titre" id="pied-titre-site">Le site</h2>
+                <ul class="pied-liste">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+                    <li><a href="maladie.html">Qu'est-ce que l'EM/SFC ?</a></li>
+                    <li><a href="ateliers.html">Nos ateliers</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-labelledby="pied-titre-rejoindre">
+                <h2 class="pied-titre" id="pied-titre-rejoindre">Nous rejoindre</h2>
+                <ul class="pied-liste">
+                    <li><a href="adherer.html">Adhérer</a></li>
+                    <li><a href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a></li>
+                    <li><a href="connexion.html">Espace bénévoles</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-labelledby="pied-titre-aide">
+                <h2 class="pied-titre" id="pied-titre-aide">Besoin d'aide ?</h2>
+                <ul class="pied-liste">
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Accueil téléphonique</a></li>
+                    <li><a href="#">Accueil en régions</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="pied-bas">
+            <p>© ASFC – Tous droits réservés</p>
+            <ul class="pied-legal">
+                <li><a href="https://www.asso-sfc.org/asfc-mentions-legales.php">Mentions légales</a></li>
+                <li><a href="#">Confidentialité</a></li>
+                <li><a href="#">Accessibilité</a></li>
+                <li><a href="#">Plan du site</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
