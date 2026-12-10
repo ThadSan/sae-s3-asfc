@@ -1,0 +1,134 @@
+@url = http://localhost:8080/api
+
+### 1. Connexion avec le compte de test (200)
+POST {{url}}/connexion
+Content-Type: application/json
+
+{
+  "identifiant": "s.bernard",
+  "mot_de_passe": "demo2027"
+}
+
+### 2. Creer une activite en visio valide (201)
+POST {{url}}/activites
+Content-Type: application/json
+
+{
+  "intitule": "Atelier gestion de la fatigue",
+  "date_activite": "2027-03-10",
+  "heure_debut": "14:00:00",
+  "heure_fin": "16:00:00",
+  "capacite_max": 15,
+  "format": "visio",
+  "description": "Échange entre adhérents en visioconférence",
+  "lien_visio": "https://meet.jit.si/asfc-atelier-fatigue",
+  "id_type": 1,
+  "id_referent": 1
+}
+
+### 3. Creer une activite sur place valide (201)
+POST {{url}}/activites
+Content-Type: application/json
+
+{
+  "intitule": "Groupe de parole présentiel",
+  "date_activite": "2027-03-15",
+  "heure_debut": "10:00:00",
+  "heure_fin": "12:00:00",
+  "capacite_max": 12,
+  "format": "sur_place",
+  "id_type": 1,
+  "id_referent": 1,
+  "id_lieu": 1
+}
+
+### 4. Erreur : champ obligatoire manquant (400)
+POST {{url}}/activites
+Content-Type: application/json
+
+{
+  "intitule": "Activité incomplète",
+  "date_activite": "2027-03-20"
+}
+
+### 5. Erreur : sur_place sans id_lieu (400)
+POST {{url}}/activites
+Content-Type: application/json
+
+{
+  "intitule": "Réunion sans lieu",
+  "date_activite": "2027-03-22",
+  "heure_debut": "14:00:00",
+  "heure_fin": "16:00:00",
+  "capacite_max": 10,
+  "format": "sur_place",
+  "id_type": 1,
+  "id_referent": 1
+}
+
+### 6. Modifier une activite existante (200)
+PUT {{url}}/activites/1
+Content-Type: application/json
+
+{
+  "heure_debut": "14:30:00",
+  "heure_fin": "16:30:00",
+  "capacite_max": 20
+}
+
+### 7. Annuler une activite (200)
+PUT {{url}}/activites/5
+Content-Type: application/json
+
+{
+  "statut": "annulee",
+  "motif": "Absence imprévue de l'animateur"
+}
+
+### 8. Erreur : activite inexistante (404)
+PUT {{url}}/activites/9999
+Content-Type: application/json
+
+{
+  "intitule": "Test introuvable"
+}
+
+### 9. Recuperer la liste des benevoles avec leurs disponibilites (200)
+GET {{url}}/benevoles
+
+### 10. Affecter un benevole a une activite (201)
+POST {{url}}/affectations
+Content-Type: application/json
+
+{
+  "id_benevole": 2,
+  "id_activite": 1,
+  "role": "accueil",
+  "tache": "Accueil à l'entrée de la salle"
+}
+
+### 11. Erreur : benevole deja affecte a cette activite (409)
+POST {{url}}/affectations
+Content-Type: application/json
+
+{
+  "id_benevole": 2,
+  "id_activite": 1,
+  "role": "animation"
+}
+
+### 12. Erreur : role invalide (400)
+POST {{url}}/affectations
+Content-Type: application/json
+
+{
+  "id_benevole": 3,
+  "id_activite": 1,
+  "role": "directeur"
+}
+
+### 13. Se deconnecter (200)
+DELETE {{url}}/connexion
+
+### 14. Verifier que /benevoles est bloque apres deconnexion (401)
+GET {{url}}/benevoles
