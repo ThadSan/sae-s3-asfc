@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace bénévoles – ASFC</title>
+  <meta name="description" content="Connexion à l'espace bénévoles de l'ASFC : accès réservé aux bénévoles et responsables de l'association.">
+  <link rel="icon" type="image/png" href="../img/logo-asfc.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/navbar-footer.css">
+  <link rel="stylesheet" href="../css/contact-adherer.css">
+  <link rel="stylesheet" href="../css/connexion.css">
+
+  <script src="../js/connexion.js" defer></script>
+</head>
+<body>
+
+<!-- Lien d'évitement : visible seulement au clavier (touche Tab) -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<!-- EN-TÊTE  -->
+  <header class="entete">
+
+    <!-- Barre du haut (cachée sur mobile, ses liens sont dans le menu burger) -->
+    <div class="entete-haut">
+      <div class="container">
+        <ul>
+          <li><a href="contact.html">Accueil téléphonique</a></li>
+          <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container entete-principal">
+      <a class="logo" href="../index.html">
+        <img src="../img/logo-asfc.png" alt="ASFC – retour à l'accueil" width="140" height="75">
+      </a>
+
+      <!-- Bouton burger (visible seulement sur mobile) -->
+      <button class="bouton-burger" type="button" aria-label="Menu"
+              aria-expanded="false" aria-controls="menu-principal">
+        <span class="burger-icone" aria-hidden="true"></span>
+        <span class="burger-texte-fermer">Fermer</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a class="menu-lien" href="../index.html">Accueil</a></li>
+          <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+          <li>
+            <button class="menu-deroulant-bouton" type="button"
+                    aria-expanded="false" aria-controls="sous-menu-maladie">
+              Qu'est-ce que l'EM/SFC ?
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <ul class="sous-menu" id="sous-menu-maladie">
+              <li><a href="maladie.html#diagnostic">Le diagnostic</a></li>
+              <li><a href="maladie.html#malaise">Le malaise post-effort</a></li>
+              <li><a href="maladie.html#traitement">Traitement et pacing</a></li>
+            </ul>
+          </li>
+          <li><a class="menu-lien" href="ateliers.html">Nos ateliers</a></li>
+          <li><a class="menu-lien" href="https://www.asso-sfc.org/asfc-actualites.php">Actualités</a></li>
+          <li><a class="menu-lien" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="menu-actions">
+          <a class="btn btn-contour-clair" href="adherer.html">Adhérer</a>
+          <a class="btn btn-accent" href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a>
+        </div>
+
+        <!-- Liens de la barre du haut, repris en bas du menu mobile -->
+        <ul class="menu-secondaire">
+          <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
+          <li><a href="contact.html">Accueil téléphonique</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="contenu">
+
+  <!-- en-tete de la page -->
+  <section class="entete-page">
+    <div class="container">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li aria-current="page">Espace bénévoles</li>
+        </ol>
+      </nav>
+      <h1>Espace bénévoles</h1>
+      <p class="chapeau">Réservé aux bénévoles et responsables de l'ASFC.</p>
+    </div>
+  </section>
+
+  <!-- formulaire de connexion + encart "pas encore benevole" -->
+  <section class="section" aria-labelledby="titre-connexion">
+    <div class="container connexion-grille">
+
+      <form id="form-connexion" class="formulaire carte-connexion" novalidate>
+        <h2 id="titre-connexion">Se connecter</h2>
+
+        <!-- role="alert" : le message d'erreur est lu tout de suite par les lecteurs d'ecran -->
+        <p class="alerte-erreur" id="erreur-connexion" role="alert"></p>
+
+        <div class="champ">
+          <label for="identifiant">Identifiant</label>
+          <input type="text" id="identifiant" name="identifiant" placeholder="ex. : prenom.nom" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="erreur-connexion">
+        </div>
+
+        <div class="champ">
+          <label for="mot_de_passe">Mot de passe</label>
+          <div class="champ-mot-de-passe">
+            <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required aria-describedby="erreur-connexion">
+            <!-- bouton pour voir le mot de passe en clair (le texte change en "Masquer") -->
+            <button type="button" class="bouton-afficher" aria-controls="mot_de_passe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="bouton-afficher-texte">Afficher</span><span class="visuellement-cache"> le mot de passe</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primaire">Se connecter</button>
+      </form>
+
+      <aside class="encart-benevole" aria-labelledby="titre-pas-encore">
+        <h2 id="titre-pas-encore">Pas encore bénévole ?</h2>
+        <p>Vous souhaitez aider l'association ? Adhérez à l'ASFC, ou contactez-nous pour proposer votre aide.</p>
+        <div class="encart-actions">
+          <a class="btn btn-accent" href="adherer.html">Adhérer</a>
+          <a class="btn btn-secondaire" href="contact.html">Nous contacter</a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="pied">
+    <div class="container">
+      <div class="pied-colonnes">
+
+        <div class="pied-asso">
+          <p class="pied-asso-nom">ASFC</p>
+          <p>Association Française du Syndrome de Fatigue Chronique</p>
+          <address>
+            Maison des Associations<br>
+            3 bis rue Guigonis, 06300 Nice
+          </address>
+        </div>
+
+        <nav aria-labelledby="pied-titre-site">
+          <h2 class="pied-titre" id="pied-titre-site">Le site</h2>
+          <ul class="pied-liste">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="https://www.asso-sfc.org/asfc-objectifs.php">L'association</a></li>
+            <li><a href="maladie.html">Qu'est-ce que l'EM/SFC ?</a></li>
+            <li><a href="ateliers.html">Nos ateliers</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="pied-titre-rejoindre">
+          <h2 class="pied-titre" id="pied-titre-rejoindre">Nous rejoindre</h2>
+          <ul class="pied-liste">
+            <li><a href="adherer.html">Adhérer</a></li>
+            <li><a href="https://em-sfc.assoconnect.com/collect/description/199209-m-don-a-l-asfc-pour-l-annee-2026">Faire un don</a></li>
+            <li><a href="connexion.html" aria-current="page">Espace bénévoles</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="pied-titre-aide">
+          <h2 class="pied-titre" id="pied-titre-aide">Besoin d'aide ?</h2>
+          <ul class="pied-liste">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html">Accueil téléphonique</a></li>
+            <li><a href="#">Accueil en régions</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pied-bas">
+        <p>© ASFC – Tous droits réservés</p>
+        <ul class="pied-legal">
+          <li><a href="https://www.asso-sfc.org/asfc-mentions-legales.php">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Accessibilité</a></li>
+          <li><a href="#">Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+<script src="../js/navbar.js" defer></script>
+</body>
+</html>
