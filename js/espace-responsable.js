@@ -166,16 +166,10 @@ document.querySelectorAll('input[name="act-format"]').forEach(function (radio) {
     radio.addEventListener('change', actualiserChampsFormat);
 });
 
-/* selection d'une activite pour l'affectation et les inscrits */
+/* selection d'une activite pour l'affectation */
 function selectionnerActivite(act) {
     selectAffActivite.value = act.id_activite;
     actualiserDispoSelection();
-
-    const inscrits = Number(act.nb_inscrits) || 0;
-    document.getElementById('titre-inscrits').textContent = 'Inscrits – ' + act.intitule;
-    document.getElementById('resume-inscrits').textContent =
-        formaterDateFr(act.date_activite) + ' · ' + inscrits + ' / ' + (act.capacite_max || 0) + ' inscrits';
-    document.getElementById('liste-inscrits').innerHTML = '';
 
     document.querySelectorAll('.carte-activite-mobile').forEach(function (el) {
         el.classList.toggle('selectionnee', Number(el.dataset.id) === Number(act.id_activite));
@@ -284,22 +278,13 @@ function ajouterBoutonsActionActivite(conteneur, act) {
     btnModifier.textContent = 'Modifier';
     btnModifier.addEventListener('click', function () { ouvrirFormulaireEdition(act); });
 
-    const btnInscrits = document.createElement('button');
-    btnInscrits.type = 'button';
-    btnInscrits.className = 'bouton-lien';
-    btnInscrits.textContent = 'Voir les inscrits';
-    btnInscrits.addEventListener('click', function () {
-        selectionnerActivite(act);
-        document.getElementById('carte-inscrits').scrollIntoView({ behavior: 'smooth' });
-    });
-
     const btnAnnuler = document.createElement('button');
     btnAnnuler.type = 'button';
     btnAnnuler.className = 'bouton-lien bouton-lien-danger';
     btnAnnuler.textContent = 'Annuler';
     btnAnnuler.addEventListener('click', function () { ouvrirModaleAnnulation(act); });
 
-    conteneur.append(btnModifier, btnInscrits, btnAnnuler);
+    conteneur.append(btnModifier, btnAnnuler);
 }
 
 /* formulaire creer / modifier une activite */
@@ -319,27 +304,35 @@ function ouvrirFormulaireCreation() {
     afficherVue('formulaire');
 }
 
-function ouvrirFormulaireEdition(act) {
-    activiteEnCoursModif = act;
-    formActivite.reset();
-    document.getElementById('act-id').value = act.id_activite;
-    document.getElementById('act-intitule').value = act.intitule;
-    document.getElementById('act-date').value = act.date_activite;
-    document.getElementById('act-debut').value = String(act.heure_debut).slice(0, 5);
-    document.getElementById('act-fin').value = String(act.heure_fin).slice(0, 5);
+async function ouvrirFormulaireEdition(act) {
+    let detail = act;
+    try {
+        const rep = await fetch(API + '/activites/' + act.id_activite);
+        if (rep.ok) detail = await rep.json();
+    } catch (e) {
+        // repli sur l'objet deja charge en memoire
+    }
 
-    const radioFormat = document.querySelector('input[name="act-format"][value="' + act.format + '"]');
+    activiteEnCoursModif = detail;
+    formActivite.reset();
+    document.getElementById('act-id').value = detail.id_activite;
+    document.getElementById('act-intitule').value = detail.intitule;
+    document.getElementById('act-date').value = detail.date_activite;
+    document.getElementById('act-debut').value = String(detail.heure_debut).slice(0, 5);
+    document.getElementById('act-fin').value = String(detail.heure_fin).slice(0, 5);
+
+    const radioFormat = document.querySelector('input[name="act-format"][value="' + detail.format + '"]');
     if (radioFormat) radioFormat.checked = true;
 
-    if (act.capacite_max) document.getElementById('act-capacite').value = act.capacite_max;
-    if (act.nb_benevoles_requis) document.getElementById('act-benevoles-requis').value = act.nb_benevoles_requis;
-    if (act.id_type) document.getElementById('act-type').value = act.id_type;
-    if (act.id_thematique) document.getElementById('act-thematique').value = act.id_thematique;
-    if (act.id_referent) document.getElementById('act-referent').value = act.id_referent;
-    if (act.id_lieu) document.getElementById('act-lieu').value = act.id_lieu;
-    document.getElementById('act-visio').value = act.lien_visio || '';
-    document.getElementById('act-materiel').value = act.materiel_necessaire || '';
-    document.getElementById('act-description').value = act.description || '';
+    if (detail.capacite_max) document.getElementById('act-capacite').value = detail.capacite_max;
+    if (detail.nb_benevoles_requis) document.getElementById('act-benevoles-requis').value = detail.nb_benevoles_requis;
+    if (detail.id_type) document.getElementById('act-type').value = detail.id_type;
+    if (detail.id_thematique) document.getElementById('act-thematique').value = detail.id_thematique;
+    if (detail.id_referent) document.getElementById('act-referent').value = detail.id_referent;
+    if (detail.id_lieu) document.getElementById('act-lieu').value = detail.id_lieu;
+    document.getElementById('act-visio').value = detail.lien_visio || '';
+    document.getElementById('act-materiel').value = detail.materiel_necessaire || '';
+    document.getElementById('act-description').value = detail.description || '';
 
     if (groupeStatut) groupeStatut.hidden = true;
     actualiserChampsFormat();
@@ -389,7 +382,9 @@ formActivite.addEventListener('submit', async function (evenement) {
             donnees.heure_fin !== String(activiteEnCoursModif.heure_fin).slice(0, 5) ||
             String(donnees.id_lieu || '') !== String(activiteEnCoursModif.id_lieu || '');
 
-        donnees.statut = horaireOuLieuChange ? 'modifiee' : (activiteEnCoursModif.statut || 'modifiee');
+        if (horaireOuLieuChange) {
+            donnees.statut = 'modifiee';
+        }
     }
 
     const adresse = idModif ? API + '/activites/' + idModif : API + '/activites';

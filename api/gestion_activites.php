@@ -99,7 +99,14 @@ if ($methode === 'PUT') {
         $fusion['id_lieu'] = null;
     }
 
-    $statut = $data['statut'] ?? 'modifiee';
+    if (!empty($data['statut'])) {
+        $statut = $data['statut'];
+    } elseif ($actuelle['statut'] === 'annulee') {
+        $statut = 'annulee';
+    } else {
+        $statut = 'modifiee';
+    }
+
     if (!in_array($statut, ['prevue', 'modifiee', 'annulee', 'terminee'])) {
         erreur(400, "Statut invalide ('prevue', 'modifiee', 'annulee' ou 'terminee').");
     }
