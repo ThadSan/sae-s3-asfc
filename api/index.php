@@ -21,6 +21,7 @@ $routes = [
     'POST connexion' => 'connexion.php',
     'GET connexion' => 'connexion.php',
     'DELETE connexion' => 'connexion.php',
+    'GET thematiques' => 'thematiques.php',
 ];
 
 $cle = $methode . ' ' . $ressource;

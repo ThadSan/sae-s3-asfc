@@ -496,3 +496,7 @@
         gap: var(--espace-xl);
     }
 }
+
+/* pour agenda : le message d'erreur n'apparaît que s'il contient du texte */
+#agenda-erreur:empty { display: none; }
+#agenda-erreur { color: #b00020; font-weight: 600; }
