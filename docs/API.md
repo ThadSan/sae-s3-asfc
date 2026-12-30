@@ -62,6 +62,7 @@ $benevole = exiger_connexion();
 ### Page
 
 `pages/connexion.html` (+ `js/connexion.js`, `css/connexion.css`) : formulaire de connexion. En cas d'échec, un message d'erreur s'affiche. En cas de réussite, la page redirige vers l'espace responsable. Le lien « Espace bénévoles » est dans la navbar de toutes les pages.
+```markdown
 ## Gestion des activités, bénévoles et affectations
 
 Permet à un bénévole responsable connecté de créer, modifier ou annuler des activités, de consulter les bénévoles et leurs disponibilités, et de les affecter aux activités. Toutes ces routes appellent `exiger_connexion()` (renvoient `401` si non connecté).
@@ -91,3 +92,81 @@ Corps de la requête :
   "id_type": 1,
   "id_referent": 1
 }
+
+```
+
+| Code | Cas | Réponse |
+| --- | --- | --- |
+| 201 | activité créée (statut initial `'prevue'`) | `{"message": "Activité créée avec succès", "id_activite": 12}` |
+| 400 | champ manquant ou données invalides (visio avec un lieu, capacité ≤ 0…) | `{"erreur": "La capacité maximale doit être supérieure à 0."}` |
+| 401 | personne n'est connecté | `{"erreur": "Connexion requise"}` |
+
+### PUT /api/activites/{id}
+
+On n'envoie que les champs à modifier : les autres conservent leur valeur actuelle.
+
+* Le statut : s'il n'est pas envoyé, l'activité passe en `'modifiee'`, sauf si elle est déjà `'annulee'`.
+* Si elle passe à `'annulee'` : une ligne est ajoutée dans `historique_modif`, et des notifications par mail sont créées dans `notification` pour les inscrits et les bénévoles affectés.
+
+Corps de la requête (exemple d'annulation) :
+
+```json
+{
+  "statut": "annulee",
+  "motif": "Intervenant indisponible"
+}
+
+```
+
+| Code | Cas | Réponse |
+| --- | --- | --- |
+| 200 | activité mise à jour | `{"message": "Activité mise à jour avec succès"}` |
+| 400 | id invalide, statut invalide ou données invalides | `{"erreur": "Statut invalide ('prevue', 'modifiee', 'annulee' ou 'terminee')."}` |
+| 401 | personne n'est connecté | `{"erreur": "Connexion requise"}` |
+| 404 | activité introuvable | `{"erreur": "Activité introuvable."}` |
+
+### GET /api/benevoles
+
+Renvoie la liste des bénévoles avec : `nom`, `prenom`, contact (`email`, `telephone`, `adresse`), `est_responsable`, `disponibilites[]` et `affectations[]` (à venir).
+
+> **RGPD :** Cette route renvoie des données personnelles (nom, prénom, email, téléphone, adresse) et est strictement réservée aux bénévoles connectés.
+
+| Code | Cas | Réponse |
+| --- | --- | --- |
+| 200 | un bénévole est connecté | `[{"id_benevole": 5, "nom": "Bernard", "prenom": "Sophie", "email": "sophie.bernard@exemple.fr", "telephone": "06 00 00 00 05", "est_responsable": true, "disponibilites": [], "affectations": []}]` |
+| 401 | personne n'est connecté | `{"erreur": "Connexion requise"}` |
+
+### POST /api/affectations
+
+Affecte un bénévole à une activité.
+
+Corps de la requête (`tache` est facultatif) :
+
+```json
+{
+  "id_benevole": 4,
+  "id_activite": 1,
+  "role": "accueil",
+  "tache": "Accueillir les participants en visio"
+}
+
+```
+
+| Code | Cas | Réponse |
+| --- | --- | --- |
+| 201 | affectation enregistrée | `{"message": "Bénévole affecté avec succès"}` |
+| 400 | champ manquant, rôle invalide (`accueil` ou `animation`), bénévole ou activité introuvable | `{"erreur": "Rôle invalide ('accueil' ou 'animation')."}` |
+| 401 | personne n'est connecté | `{"erreur": "Connexion requise"}` |
+| 409 | bénévole déjà affecté à cette activité | `{"erreur": "Ce bénévole est déjà affecté à cette activité."}` |
+
+### Tests
+
+`tests/gestion.http` (extension VS Code « REST Client ») : permet de tester la création, la modification, l'annulation d'activités, la liste des bénévoles et l'affectation.
+
+### Page
+
+`pages/espace-responsable.html` (+ `js/espace-responsable.js`, `css/espace-responsable.css`) : tableau de bord de l'espace responsable permettant de gérer les activités, consulter les bénévoles et effectuer des affectations.
+
+```
+
+```
