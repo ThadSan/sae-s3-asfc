@@ -17,10 +17,14 @@ $ressource = $morceaux[0];
 $id = $morceaux[1] ?? null;
 
 $routes = [
-    'GET activites' => 'activites.php',
-    'POST connexion' => 'connexion.php',
-    'GET connexion' => 'connexion.php',
-    'DELETE connexion' => 'connexion.php',
+    'GET activites'     => 'activites.php',
+    'POST connexion'    => 'connexion.php',
+    'GET connexion'     => 'connexion.php',
+    'DELETE connexion'  => 'connexion.php',
+    'POST activites'    => 'gestion_activites.php',
+    'PUT activites'     => 'gestion_activites.php',
+    'GET benevoles'     => 'benevoles.php',
+    'POST affectations' => 'affectations.php',
 ];
 
 $cle = $methode . ' ' . $ressource;
