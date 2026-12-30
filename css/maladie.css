@@ -6,17 +6,17 @@
 }
 
 /* :where() donne une priorité nulle pour que les classes plus bas passent toujours devant */
-.contenu-page :where(p, ul, ol) {
+.maladie :where(p, ul, ol) {
     margin-bottom: var(--espace-s);
     overflow-wrap: break-word;
 }
 
-.contenu-page :where(ul, ol) {
+.maladie :where(ul, ol) {
     padding-left: var(--retrait);
 }
 
 /* li + li ajoute un espace au-dessus d'un élément seulement s'il suit un autre li */
-.contenu-page :where(li + li) {
+.maladie :where(li + li) {
     margin-top: var(--espace-xs);
 }
 
