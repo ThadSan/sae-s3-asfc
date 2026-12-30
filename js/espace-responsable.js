@@ -186,6 +186,7 @@ async function chargerActivites() {
         }
 
         activitesChargees = await reponse.json();
+        activitesChargees = (await reponse.json()).filter(a => a.statut !== 'annulee');
         document.getElementById('stat-activites').textContent = activitesChargees.length;
 
         tbodyActivites.innerHTML = '';

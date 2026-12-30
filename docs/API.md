@@ -62,3 +62,32 @@ $benevole = exiger_connexion();
 ### Page
 
 `pages/connexion.html` (+ `js/connexion.js`, `css/connexion.css`) : formulaire de connexion. En cas d'échec, un message d'erreur s'affiche. En cas de réussite, la page redirige vers l'espace responsable. Le lien « Espace bénévoles » est dans la navbar de toutes les pages.
+## Gestion des activités, bénévoles et affectations
+
+Permet à un bénévole responsable connecté de créer, modifier ou annuler des activités, de consulter les bénévoles et leurs disponibilités, et de les affecter aux activités. Toutes ces routes appellent `exiger_connexion()` (renvoient `401` si non connecté).
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| `POST` | `/api/activites` | créer une activité |
+| `PUT` | `/api/activites/{id}` | modifier ou annuler une activité |
+| `GET` | `/api/benevoles` | lister les bénévoles avec leurs disponibilités |
+| `POST` | `/api/affectations` | affecter un bénévole à une activité |
+
+### POST /api/activites
+
+Champs obligatoires : `intitule`, `date_activite`, `heure_debut`, `heure_fin`, `capacite_max`, `format` (`sur_place`, `visio` ou `hybride`), `id_type`, `id_referent`. Si `format` vaut `sur_place` ou `hybride`, `id_lieu` est obligatoire (et interdit si `format` vaut `visio`).
+
+Corps de la requête :
+
+```json
+{
+  "intitule": "Atelier gestion de la fatigue",
+  "date_activite": "2027-03-10",
+  "heure_debut": "14:00:00",
+  "heure_fin": "16:00:00",
+  "capacite_max": 15,
+  "format": "visio",
+  "lien_visio": "[https://meet.jit.si/asfc-atelier-fatigue](https://meet.jit.si/asfc-atelier-fatigue)",
+  "id_type": 1,
+  "id_referent": 1
+}
