@@ -61,8 +61,8 @@ $benevole = exiger_connexion();
 
 ### Page
 
-`pages/connexion.html` (+ `js/connexion.js`, `css/connexion.css`) : formulaire de connexion. En cas d'échec, un message d'erreur s'affiche. En cas de réussite, la page redirige vers l'espace responsable. Le lien « Espace bénévoles » est dans la navbar de toutes les pages.
-```markdown
+`pages/connexion.html` (+ `js/connexion.js`, `css/connexion.css`)
+
 ## Gestion des activités, bénévoles et affectations
 
 Permet à un bénévole responsable connecté de créer, modifier ou annuler des activités, de consulter les bénévoles et leurs disponibilités, et de les affecter aux activités. Toutes ces routes appellent `exiger_connexion()` (renvoient `401` si non connecté).
@@ -88,7 +88,7 @@ Corps de la requête :
   "heure_fin": "16:00:00",
   "capacite_max": 15,
   "format": "visio",
-  "lien_visio": "[https://meet.jit.si/asfc-atelier-fatigue](https://meet.jit.si/asfc-atelier-fatigue)",
+  "lien_visio": "https://meet.jit.si/asfc-atelier-fatigue",
   "id_type": 1,
   "id_referent": 1
 }
@@ -166,7 +166,3 @@ Corps de la requête (`tache` est facultatif) :
 ### Page
 
 `pages/espace-responsable.html` (+ `js/espace-responsable.js`, `css/espace-responsable.css`) : tableau de bord de l'espace responsable permettant de gérer les activités, consulter les bénévoles et effectuer des affectations.
-
-```
-
-```
