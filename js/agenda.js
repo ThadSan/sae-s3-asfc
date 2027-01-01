@@ -14,7 +14,7 @@ async function chargerAgenda() {
         if (!reponse.ok) {
             throw new Error('Réponse ' + reponse.status);
         }
-        const activites = await reponse.json();
+        const activites = (await reponse.json()).filter(a => a.statut !== 'annulee');
 
         if (activites.length === 0) {
             chargement.textContent = 'Aucune activité prévue pour le moment.';
