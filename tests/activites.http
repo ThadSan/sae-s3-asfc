@@ -1,0 +1,56 @@
+# Tests de l'API activités (avec extension « REST Client » : cliquer sur « Send Request »)
+# Docker doit tourner : docker compose up -d --build
+# Résultats attendus avec les données de test (à partir du 28/12/2026)
+
+@url = http://localhost:8080/api
+
+### 1. Liste des prochaines activités -> 200, 3 activités (la réunion annulée n'apparaît pas)
+GET {{url}}/activites
+
+### 2. Filtre par type (1 = Atelier pacing) -> 200, 1 activité
+GET {{url}}/activites?type=1
+
+### 3. Filtre par thématique (5 = Vie quotidienne) -> 200, 1 activité (le groupe de parole)
+GET {{url}}/activites?thematique=5
+
+### 4. Deux filtres combinés qui ne donnent rien -> 200, liste vide []
+GET {{url}}/activites?type=1&thematique=5
+
+### 5. Filtre vide -> ignoré, comme sans filtre -> 200, 3 activités
+GET {{url}}/activites?type=
+
+### 6. Filtre invalide -> 400
+GET {{url}}/activites?type=abc
+
+### 6b. Filtre énorme -> 400
+GET {{url}}/activites?type=99999999999
+
+### 7. Détail d'une activité en visio -> 200, nom_salle null, places_restantes 0 (3 inscrits sur 3)
+GET {{url}}/activites/1
+
+### 8. Détail d'une activité sur place -> 200, lieu renseigné, places_restantes 10
+GET {{url}}/activites/2
+
+### 9. Activité qui n'existe pas -> 404
+GET {{url}}/activites/999
+
+### 10. Identifiant qui n'est pas un nombre -> 400
+GET {{url}}/activites/abc
+
+### 10b. Identifiant énorme -> 404
+GET {{url}}/activites/99999999999
+
+### 11. Liste des thématiques -> 200, 5 thématiques
+GET {{url}}/thematiques
+
+### 12. Connexion bénévole -> 200
+POST {{url}}/connexion
+Content-Type: application/json
+
+{ "identifiant": "s.bernard", "mot_de_passe": "demo2027" }
+
+### 13. Connecté : réunion annulée incluse -> 200
+GET {{url}}/activites
+
+### 14. Connecté : lien_visio visible -> 200
+GET {{url}}/activites/1

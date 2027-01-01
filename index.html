@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="css/accueil.css">
     <script src="js/accueil.js" defer></script>
     <script src="js/navbar.js" defer></script>
+    <script src="js/agenda.js" defer></script>
 </head>
 <body>
 
@@ -174,6 +175,19 @@
                     <p class="suite" aria-hidden="true">Voir les démarches</p>
                 </li>
             </ul>
+        </div>
+    </section>
+
+    <!-- Agenda : rempli par js/agenda.js avec les données de l'API-->
+    <section class="bande bande-doux" aria-labelledby="titre-agenda">
+        <div class="container">
+            <div class="entete-section">
+                <h2 id="titre-agenda">Prochaines activités</h2>
+                <a href="pages/ateliers.html">Voir tous les ateliers</a>
+            </div>
+            <p id="agenda-chargement" role="status">Chargement des prochaines activités…</p>
+            <p id="agenda-erreur" role="alert"></p>
+            <ul id="liste-agenda" class="grille liste-actus"></ul>
         </div>
     </section>
 

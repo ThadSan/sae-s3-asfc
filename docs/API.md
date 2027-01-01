@@ -62,7 +62,93 @@ $benevole = exiger_connexion();
 ### Page
 
 `pages/connexion.html` (+ `js/connexion.js`, `css/connexion.css`) : formulaire de connexion. En cas d'échec, un message d'erreur s'affiche. En cas de réussite, la page redirige vers l'espace responsable. Le lien « Espace bénévoles » est dans la navbar de toutes les pages.
-```markdown
+
+## Activités
+
+Liste et détail des activités de l'association. Ces routes sont accessibles sans connexion, avec des données limitées : sans connexion, les activités annulées sont masquées et `lien_visio` n'est pas renvoyé. Avec une connexion bénévole, les deux sont visibles.
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| `GET` | `/api/activites` | liste des prochaines activités (filtres possibles) |
+| `GET` | `/api/activites/{id}` | détail d'une activité |
+| `GET` | `/api/thematiques` | liste des thématiques (pour les filtres) |
+
+### GET /api/activites
+
+Renvoie les activités à venir (date >= aujourd'hui), triées par date puis par heure.
+
+Paramètres facultatifs (un filtre vide est ignoré) :
+
+| Paramètre | Valeur | Exemple |
+|---|---|---|
+| `type` | identifiant du type d'activité (nombre de 9 chiffres maximum) | `?type=1` |
+| `thematique` | identifiant de la thématique (nombre de 9 chiffres maximum) | `?thematique=5` |
+
+| Code | Cas | Réponse |
+|---|---|---|
+| 200 | succès (liste éventuellement vide) | tableau d'activités |
+| 400 | `type` ou `thematique` n'est pas un nombre (ou trop long) | `{"erreur": "Le filtre type doit être un nombre"}` |
+
+Exemple de réponse (visiteur non connecté) :
+
+```json
+[
+  {
+    "id_activite": 1,
+    "intitule": "Atelier pacing : gérer son énergie au quotidien",
+    "date_activite": "2027-01-14",
+    "heure_debut": "14:00:00",
+    "heure_fin": "15:30:00",
+    "format": "visio",
+    "statut": "prevue",
+    "description": "Atelier en petit groupe pour apprendre à doser ses efforts.",
+    "capacite_max": 3,
+    "nb_benevoles_requis": 2,
+    "materiel_necessaire": null,
+    "id_type": 1,
+    "id_thematique": 1,
+    "id_lieu": null,
+    "id_referent": 6,
+    "type": "Atelier pacing",
+    "thematique": "Pacing et gestion de l'énergie",
+    "nom_salle": null,
+    "adresse_lieu": null,
+    "nb_inscrits": 3,
+    "nb_benevoles_affectes": 2,
+    "places_restantes": 0
+  }
+]
+```
+
+### GET /api/activites/{id}
+
+Renvoie la même structure qu'un élément de la liste, pour une seule activité (objet et non tableau).
+
+| Code | Cas | Réponse |
+|---|---|---|
+| 200 | l'activité existe (et elle est visible pour l'utilisateur) | objet activité |
+| 400 | identifiant qui n'est pas un nombre | `{"erreur": "Identifiant d'activité invalide"}` |
+| 404 | identifiant inconnu, trop grand, ou activité annulée pour un visiteur non connecté | `{"erreur": "Activité introuvable"}` |
+
+- Les identifiants (`id_activite`, `id_type`, `id_thematique`, `id_lieu`, `id_referent`) et les compteurs (`capacite_max`, `nb_inscrits`, `nb_benevoles_requis`, `nb_benevoles_affectes`, `places_restantes`) sont des **nombres**. Les identifiants facultatifs valent `null` s'ils n'existent pas.
+- `places_restantes` n'est pas stocké : il est calculé par `capacite_max` moins `nb_inscrits` (inscriptions au statut `inscrit` uniquement), et ne descend jamais sous 0.
+- `nom_salle`, `adresse_lieu` et `thematique` valent `null` quand l'activité n'a pas de lieu (visio) ou pas de thématique (jointures `LEFT JOIN`).
+- Les filtres sont passés à la base avec `prepare()` + `execute()`, car ils sont saisis par l'utilisateur.
+
+### GET /api/thematiques
+
+| Code | Cas | Réponse |
+|---|---|---|
+| 200 | succès | `[{"id_thematique": 1, "libelle": "Pacing et gestion de l'énergie"}, ...]` |
+
+### Tests
+
+`tests/activites.http` (extension « REST Client ») : 16 requêtes couvrant la liste, les filtres, le détail, les erreurs 400 et 404, les thématiques et le cas d'un bénévole connecté (annulées et `lien_visio` visibles).
+
+### Page
+
+`index.html` (+ `js/agenda.js`) : la section « Prochaines activités » affiche les 3 prochaines activités avec `fetch('/api/activites')`, en masquant côté JS les activités annulées. Pendant le chargement, un message annonce l'attente. Si l'API ne répond pas, un message d'erreur s'affiche (`role="alert"`).
+
 ## Gestion des activités, bénévoles et affectations
 
 Permet à un bénévole responsable connecté de créer, modifier ou annuler des activités, de consulter les bénévoles et leurs disponibilités, et de les affecter aux activités. Toutes ces routes appellent `exiger_connexion()` (renvoient `401` si non connecté).
@@ -88,7 +174,7 @@ Corps de la requête :
   "heure_fin": "16:00:00",
   "capacite_max": 15,
   "format": "visio",
-  "lien_visio": "[https://meet.jit.si/asfc-atelier-fatigue](https://meet.jit.si/asfc-atelier-fatigue)",
+  "lien_visio": "https://meet.jit.si/asfc-atelier-fatigue",
   "id_type": 1,
   "id_referent": 1
 }
@@ -166,7 +252,3 @@ Corps de la requête (`tache` est facultatif) :
 ### Page
 
 `pages/espace-responsable.html` (+ `js/espace-responsable.js`, `css/espace-responsable.css`) : tableau de bord de l'espace responsable permettant de gérer les activités, consulter les bénévoles et effectuer des affectations.
-
-```
-
-```

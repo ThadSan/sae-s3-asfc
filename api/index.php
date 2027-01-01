@@ -17,6 +17,7 @@ $ressource = $morceaux[0];
 $id = $morceaux[1] ?? null;
 
 $routes = [
+    'GET thematiques' => 'thematiques.php',
     'GET activites'     => 'activites.php',
     'POST connexion'    => 'connexion.php',
     'GET connexion'     => 'connexion.php',
