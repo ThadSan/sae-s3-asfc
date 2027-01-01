@@ -1,75 +1,87 @@
 <?php
-// Liste des activités (avec filtres) et détail d'une activité
-// pas de require ici : index.php a déjà chargé db.php et outils.php
 
-// SELECT commun à la liste et au détail
-// lieu et thématique sont facultatifs (activité en visio) : LEFT JOIN
-// places restantes = capacité max - nombre d'inscrits (statut 'inscrit' uniquement)
+$pdo = connexion();
+$estConnecte = isset($_SESSION['benevole']);
+
 $select = "SELECT a.id_activite, a.intitule, a.date_activite, a.heure_debut, a.heure_fin,
                   a.format, a.statut, a.description, a.capacite_max,
+                  a.nb_benevoles_requis, a.materiel_necessaire, a.lien_visio,
+                  a.id_type, a.id_thematique, a.id_lieu, a.id_referent,
                   t.libelle AS type,
                   th.libelle AS thematique,
                   l.nom_salle, l.adresse AS adresse_lieu,
-                  a.capacite_max - (SELECT COUNT(*)
-                                    FROM inscription i
-                                    WHERE i.id_activite = a.id_activite
-                                      AND i.statut_inscription = 'inscrit') AS places_restantes
+                  (SELECT COUNT(*) FROM inscription i
+                   WHERE i.id_activite = a.id_activite AND i.statut_inscription = 'inscrit') AS nb_inscrits,
+                  (SELECT COUNT(*) FROM affectation af
+                   WHERE af.id_activite = a.id_activite) AS nb_benevoles_affectes
            FROM activite a
            JOIN type_activite t ON t.id_type = a.id_type
            LEFT JOIN thematique th ON th.id_thematique = a.id_thematique
            LEFT JOIN lieu l ON l.id_lieu = a.id_lieu";
 
-if ($id !== null) {
-    // ---------- GET /api/activites/{id} : détail 
-    if (!ctype_digit($id)) {
-        // un id qui n'est pas un nombre ne peut pas exister
-        erreur(404, 'Activité introuvable');
-    } else {
-        $requete = connexion()->prepare($select . " WHERE a.id_activite = :id");
-        $requete->execute(['id' => $id]);
-        $activite = $requete->fetch();
+$conditionVisible = $estConnecte ? "TRUE" : "a.statut != 'annulee'";
 
-        if ($activite === false) {
-            erreur(404, 'Activité introuvable');
-        } else {
-            repondre_json($activite);
-        }
+function preparer_activite($activite, $estConnecte)
+{
+    foreach (['id_activite', 'capacite_max', 'nb_inscrits', 'nb_benevoles_affectes'] as $cle) {
+        $activite[$cle] = (int)$activite[$cle];
     }
-} else {
-    // ---------- GET /api/activites : liste (+ filtres facultatifs) 
-    $conditions = ["a.date_activite >= CURRENT_DATE", "a.statut != 'annulee'"];
-    $parametres = [];
-    $message_erreur = null;
+    foreach (['id_type', 'id_thematique', 'id_lieu', 'id_referent', 'nb_benevoles_requis'] as $cle) {
+        $activite[$cle] = $activite[$cle] === null ? null : (int)$activite[$cle];
+    }
+    $activite['places_restantes'] = max(0, $activite['capacite_max'] - $activite['nb_inscrits']);
 
-    // filtre ?type=... (on l'ajoute seulement s'il est présent et non vide)
-    if (isset($_GET['type']) && $_GET['type'] !== '') {
-        if (ctype_digit($_GET['type'])) {
-            $conditions[] = "a.id_type = :type";
-            $parametres['type'] = $_GET['type'];
-        } else {
-            $message_erreur = 'Le filtre type doit être un nombre';
-        }
+    if (!$estConnecte) {
+        unset($activite['lien_visio']);
     }
-
-    // filtre ?thematique=...
-    if (isset($_GET['thematique']) && $_GET['thematique'] !== '') {
-        if (ctype_digit($_GET['thematique'])) {
-            $conditions[] = "a.id_thematique = :thematique";
-            $parametres['thematique'] = $_GET['thematique'];
-        } else {
-            $message_erreur = 'Le filtre thematique doit être un nombre';
-        }
-    }
-
-    if ($message_erreur !== null) {
-        erreur(400, $message_erreur);
-    } else {
-        // prepare() + execute() car ici les filtres viennent de l'utilisateur
-        $requete = connexion()->prepare(
-            $select . " WHERE " . implode(' AND ', $conditions) .
-            " ORDER BY a.date_activite, a.heure_debut"
-        );
-        $requete->execute($parametres);
-        repondre_json($requete->fetchAll());
-    }
+    return $activite;
 }
+
+if ($id !== null) {
+
+    if (!ctype_digit($id)) {
+        erreur(400, "Identifiant d'activité invalide");
+    }
+    if (strlen($id) > 9) {
+        erreur(404, 'Activité introuvable');
+    }
+
+    $requete = $pdo->prepare($select . " WHERE a.id_activite = :id AND " . $conditionVisible);
+    $requete->execute(['id' => $id]);
+    $activite = $requete->fetch();
+
+    if ($activite === false) {
+        erreur(404, 'Activité introuvable');
+    }
+    repondre_json(preparer_activite($activite, $estConnecte));
+}
+
+$conditions = ["a.date_activite >= CURRENT_DATE", $conditionVisible];
+$parametres = [];
+
+if (isset($_GET['type']) && $_GET['type'] !== '') {
+    if (!ctype_digit($_GET['type']) || strlen($_GET['type']) > 9) {
+        erreur(400, 'Le filtre type doit être un nombre');
+    }
+    $conditions[] = "a.id_type = :type";
+    $parametres['type'] = $_GET['type'];
+}
+
+if (isset($_GET['thematique']) && $_GET['thematique'] !== '') {
+    if (!ctype_digit($_GET['thematique']) || strlen($_GET['thematique']) > 9) {
+        erreur(400, 'Le filtre thematique doit être un nombre');
+    }
+    $conditions[] = "a.id_thematique = :thematique";
+    $parametres['thematique'] = $_GET['thematique'];
+}
+
+$requete = $pdo->prepare(
+    $select . " WHERE " . implode(' AND ', $conditions) . " ORDER BY a.date_activite, a.heure_debut"
+);
+$requete->execute($parametres);
+
+$activites = [];
+foreach ($requete->fetchAll() as $activite) {
+    $activites[] = preparer_activite($activite, $estConnecte);
+}
+repondre_json($activites);
